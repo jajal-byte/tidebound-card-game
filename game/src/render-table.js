@@ -286,8 +286,8 @@ export function computeTableLayout(state) {
   return {
     playerCardRects,
     captainCardRects,
-    centerCaptainSlot: { x: 468, y: 288, w: 120, h: 172 },
-    centerPlayerSlot: { x: 668, y: 288, w: 120, h: 172 },
+    centerCaptainSlot: { x: 470, y: 286, w: 136, h: 174 },
+    centerPlayerSlot: { x: 662, y: 286, w: 136, h: 174 },
     buttons: [muteBtn, helpBtn, restartBtn],
   };
 }
@@ -347,13 +347,17 @@ function drawHpBar(ctx, x, y, w, h, hp, maxHp, label) {
     ctx.fill();
   }
 
-  ctx.fillStyle = PALETTE.creamSoft;
   ctx.font = '800 15px Georgia, "Times New Roman", serif';
-  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
+  ctx.strokeStyle = PALETTE.abyssalTeal;
+  ctx.lineWidth = 3.5;
+  ctx.fillStyle = PALETTE.creamSoft;
+  ctx.textAlign = 'left';
+  if (ctx.strokeText) ctx.strokeText(label, x + 12, y + h * 0.52);
   ctx.fillText(label, x + 12, y + h * 0.52);
 
   ctx.textAlign = 'right';
+  if (ctx.strokeText) ctx.strokeText(`${Math.max(0, hp)} / ${maxHp} HP`, x + w - 12, y + h * 0.52);
   ctx.fillText(`${Math.max(0, hp)} / ${maxHp} HP`, x + w - 12, y + h * 0.52);
 }
 
@@ -506,12 +510,6 @@ function drawTideAndTrumpSidebar(ctx, state, ui, timeSec) {
     ctx.textBaseline = 'middle';
     ctx.fillText(String(lvl), shaftX - 9, ty);
 
-    if (imminent) {
-      ctx.fillStyle = PALETTE.coral;
-      ctx.textAlign = 'left';
-      ctx.font = '800 11px Georgia, "Times New Roman", serif';
-      ctx.fillText('NEXT', shaftX + 16, ty - 1);
-    }
   }
 
   ctx.fillStyle = state.captain.buoysDrown ? PALETTE.coral : PALETTE.deepTeal;
@@ -671,7 +669,7 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
 
   // Big gold TRUMP banner when triggered in trick clash
   if (ui.trumpBanner) {
-    const bw = 186;
+    const bw = 140;
     const bx = ax + aw * 0.5 - bw * 0.5;
     const by = ay + 52;
     roundRectPath(ctx, bx, by, bw, 30, 8);
@@ -681,7 +679,7 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = PALETTE.inkDark;
-    ctx.font = '900 15px Georgia, "Times New Roman", serif';
+    ctx.font = '900 14px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(ui.trumpBanner, ax + aw * 0.5, by + 16);
@@ -699,7 +697,7 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
   ctx.fillStyle = 'rgba(7, 46, 51, 0.85)';
   ctx.fill();
   ctx.fillStyle = PALETTE.creamSoft;
-  ctx.font = '800 15px Georgia, "Times New Roman", serif';
+  ctx.font = '800 17px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.fillText(ui.statusLine || 'Play a card to start the trick.', ax + aw * 0.5, ay + ah - 22);
 }
@@ -1108,17 +1106,17 @@ export function renderTitleScreen(ctx, ladder, hoveredAction = null, timeSec = 0
     drawCaptainPortrait(ctx, item.captain, item.x + item.w * 0.5, item.y + 52, 68, !unlocked);
 
     ctx.fillStyle = unlocked ? PALETTE.inkDark : '#89acb1';
-    ctx.font = '800 14px Georgia, "Times New Roman", serif';
+    ctx.font = '800 13px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`#${item.captain.rank} ${item.captain.name.split(' ')[0]}`, item.x + item.w * 0.5, item.y + 106);
+    ctx.fillText(`#${item.captain.rank} ${item.captain.name}`, item.x + item.w * 0.5, item.y + 106);
 
     ctx.font = '800 13.5px Georgia, "Times New Roman", serif';
     ctx.fillStyle = unlocked ? PALETTE.deepTeal : '#6d9196';
     ctx.fillText(`${item.captain.maxHp} HP`, item.x + item.w * 0.5, item.y + 128);
 
-    ctx.font = '700 12.5px Georgia, "Times New Roman", serif';
+    ctx.font = '700 11.5px Georgia, "Times New Roman", serif';
     ctx.fillStyle = unlocked ? PALETTE.inkMuted : '#6d9196';
-    ctx.fillText(item.captain.ruleShort.slice(0, 17), item.x + item.w * 0.5, item.y + 150);
+    ctx.fillText(item.captain.ruleShort, item.x + item.w * 0.5, item.y + 150);
 
     if (defeated) {
       ctx.fillStyle = PALETTE.deepTeal;

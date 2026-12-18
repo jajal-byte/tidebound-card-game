@@ -119,11 +119,11 @@ export function buildShotScene(shot, seed = GAME_RULES.defaultSeed) {
       displayTide: 6,
       trumpBanner: 'TRUMP CUT!',
       coverTitleBadge: 'TIDEBOUND',
-      statusLine: 'YOU WIN THIS TRICK - TIDE RISES',
+      statusLine: 'YOU WIN THE TRICK - TIDE RISES: LOW CARDS DROWN -1 HP',
       roundBanner: null,
       splashes: [
         {
-          x: 945,
+          x: 812,
           y: 52,
           text: '-4 HP',
           kind: 'damage',

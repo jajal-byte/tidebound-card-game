@@ -399,14 +399,14 @@ export function drawCard(ctx, card, rect, options = {}) {
   }
 
   if (winnerBadge) {
-    roundRectPath(ctx, x + w * 0.5 - 30, y + h - 8, 60, 19, 5);
+    roundRectPath(ctx, x + w * 0.5 - 36, y - 12, 72, 21, 5);
     ctx.fillStyle = isTrump ? PALETTE.gold : PALETTE.deepTeal;
     ctx.fill();
     ctx.fillStyle = isTrump ? PALETTE.inkDark : PALETTE.creamSoft;
-    ctx.font = '800 10px Georgia, "Times New Roman", serif';
+    ctx.font = '800 11px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('WINNER', x + w * 0.5, y + h + 2);
+    ctx.fillText('WINNER', x + w * 0.5, y - 1);
   }
 
   if (keyHint !== null && keyHint !== undefined) {

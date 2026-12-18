@@ -111,7 +111,7 @@ test('render-table Stage 3: relic icons, 1-of-3 relic draft, splashes, drown gho
 
   const titleMock = createMockCtx();
   renderTitleScreen(titleMock.ctx, { ...createLadderState(), relicIds: ['max_hp_4', 'shell_heal_1'] }, null, 0);
-  assert.ok(titleMock.texts.some((t) => t.includes('Owned Relics (2)')));
+  assert.ok(titleMock.texts.some((t) => t.includes('OWNED RELICS (2)')));
 });
 
 test('app.js full interactive state machine: title -> duel -> card play -> AI -> restart -> help -> mute', () => {
