@@ -245,13 +245,13 @@ export function drawCaptainPortrait(ctx, captain, cx, cy, size, locked = false) 
  */
 export function computeTableLayout(state) {
   const playerCount = Math.max(1, state.playerHand.length);
-  const pCardW = playerCount <= 6 ? 120 : playerCount >= 9 ? 102 : 112;
-  const pCardH = playerCount <= 6 ? 168 : playerCount >= 9 ? 148 : 162;
-  const pGap = playerCount <= 6 ? 16 : playerCount >= 9 ? 9 : 11;
+  const pCardW = playerCount <= 6 ? 128 : playerCount >= 9 ? 102 : 112;
+  const pCardH = playerCount <= 6 ? 176 : playerCount >= 9 ? 148 : 162;
+  const pGap = playerCount <= 6 ? 12 : playerCount >= 9 ? 9 : 11;
   const pTotalW = playerCount * pCardW + (playerCount - 1) * pGap;
   const pAreaCenterX = 748;
   const pStartX = Math.round(pAreaCenterX - pTotalW * 0.5);
-  const pY = playerCount <= 6 ? 574 : 580;
+  const pY = playerCount <= 6 ? 566 : 580;
 
   const playerCardRects = state.playerHand.map((card, i) => ({
     card,
@@ -263,11 +263,11 @@ export function computeTableLayout(state) {
   }));
 
   const oppCount = Math.max(1, state.captainHand.length);
-  const oCardW = oppCount <= 6 ? 90 : oppCount >= 9 ? 76 : 84;
-  const oCardH = oppCount <= 6 ? 116 : oppCount >= 9 ? 104 : 112;
+  const oCardW = oppCount <= 6 ? 96 : oppCount >= 9 ? 76 : 84;
+  const oCardH = oppCount <= 6 ? 122 : oppCount >= 9 ? 104 : 112;
   const oGap = oppCount <= 6 ? 12 : oppCount >= 9 ? 8 : 10;
   const oTotalW = oppCount * oCardW + (oppCount - 1) * oGap;
-  const oStartX = Math.round(pAreaCenterX - oTotalW * 0.5);
+  const oStartX = Math.round(pAreaCenterX + 10 - oTotalW * 0.5);
   const oY = 110;
 
   const captainCardRects = state.captainHand.map((card, i) => ({
@@ -286,16 +286,16 @@ export function computeTableLayout(state) {
   return {
     playerCardRects,
     captainCardRects,
-    centerCaptainSlot: { x: 470, y: 286, w: 136, h: 174 },
-    centerPlayerSlot: { x: 662, y: 286, w: 136, h: 174 },
+    centerCaptainSlot: { x: 446, y: 284, w: 146, h: 178 },
+    centerPlayerSlot: { x: 674, y: 284, w: 146, h: 178 },
     buttons: [muteBtn, helpBtn, restartBtn],
   };
 }
 
 function drawTableBackground(ctx, timeSec = 0) {
   const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
-  grad.addColorStop(0, PALETTE.deepTeal);
-  grad.addColorStop(1, PALETTE.abyssalTeal);
+  grad.addColorStop(0, PALETTE.midTeal);
+  grad.addColorStop(1, PALETTE.deepTeal);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
@@ -401,7 +401,7 @@ function drawTideAndTrumpSidebar(ctx, state, ui, timeSec) {
 
   drawSuitIcon(ctx, currentTrump, sx + sw * 0.5, sy + 74, 42);
   ctx.fillStyle = trumpMeta.color;
-  ctx.font = '800 18px Georgia, "Times New Roman", serif';
+  ctx.font = '900 22px Georgia, "Times New Roman", serif';
   ctx.fillText(trumpMeta.name.toUpperCase(), sx + sw * 0.5, sy + 112);
 
   ctx.fillStyle = PALETTE.inkMuted;
@@ -579,12 +579,12 @@ function drawCaptainHeader(ctx, state) {
 
 function drawCenterTrickArena(ctx, state, layout, ui) {
   const ax = 236;
-  const ay = 236;
+  const ay = 232;
   const aw = 796;
-  const ah = 266;
+  const ah = 274;
 
   roundRectPath(ctx, ax, ay, aw, ah, 14);
-  ctx.fillStyle = 'rgba(13, 79, 87, 0.65)';
+  ctx.fillStyle = 'rgba(23, 106, 115, 0.55)';
   ctx.fill();
   ctx.strokeStyle = PALETTE.seafoam;
   ctx.lineWidth = 2;
@@ -597,7 +597,7 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
   ctx.fillStyle = PALETTE.abyssalTeal;
   ctx.fill();
   ctx.fillStyle = PALETTE.creamPaper;
-  ctx.font = '800 15px Georgia, "Times New Roman", serif';
+  ctx.font = '800 17px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(`TRICK ${state.trickNumber + 1}`, ax + 32, ay + 28);
@@ -669,20 +669,20 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
 
   // Big gold TRUMP banner when triggered in trick clash
   if (ui.trumpBanner) {
-    const bw = 140;
+    const bw = 176;
     const bx = ax + aw * 0.5 - bw * 0.5;
-    const by = ay + 52;
-    roundRectPath(ctx, bx, by, bw, 30, 8);
+    const by = ay + 48;
+    roundRectPath(ctx, bx, by, bw, 36, 8);
     ctx.fillStyle = PALETTE.gold;
     ctx.fill();
     ctx.strokeStyle = PALETTE.inkDark;
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = PALETTE.inkDark;
-    ctx.font = '900 14px Georgia, "Times New Roman", serif';
+    ctx.font = '900 17px Georgia, "Times New Roman", serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(ui.trumpBanner, ax + aw * 0.5, by + 16);
+    ctx.fillText(ui.trumpBanner, ax + aw * 0.5, by + 19);
   }
 
   // VS divider
@@ -693,11 +693,11 @@ function drawCenterTrickArena(ctx, state, layout, ui) {
   ctx.fillText('VS', (cSlot.x + cSlot.w + pSlot.x) * 0.5, cSlot.y + cSlot.h * 0.5);
 
   // High-contrast status line pill at bottom of arena
-  roundRectPath(ctx, ax + 24, ay + ah - 38, aw - 48, 30, 7);
+  roundRectPath(ctx, ax + 24, ay + ah - 42, aw - 48, 38, 7);
   ctx.fillStyle = 'rgba(7, 46, 51, 0.85)';
   ctx.fill();
   ctx.fillStyle = PALETTE.creamSoft;
-  ctx.font = '800 17px Georgia, "Times New Roman", serif';
+  ctx.font = '900 21px Georgia, "Times New Roman", serif';
   ctx.textAlign = 'center';
   ctx.fillText(ui.statusLine || 'Play a card to start the trick.', ax + aw * 0.5, ay + ah - 22);
 }
