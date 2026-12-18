@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIDEBOUND</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #08343a;
+      color: #f6ecd7;
+      font-family: Georgia, "Times New Roman", serif;
+      user-select: none;
+    }
+
+    .stage {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: radial-gradient(circle at 50% 35%, #0d4f57 0%, #072c31 100%);
+    }
+
+    #game-canvas {
+      display: block;
+      aspect-ratio: 16 / 10;
+      max-width: 100%;
+      max-height: 100%;
+      width: min(100%, calc((100vh - 16px) * 1.6));
+      height: auto;
+      background-color: #f6ecd7;
+      border: 3px solid #0d4f57;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(4, 22, 26, 0.55);
+      image-rendering: auto;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <canvas id="game-canvas" width="1280" height="800" aria-label="TIDEBOUND Card Duel Canvas"></canvas>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
